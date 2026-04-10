@@ -32,6 +32,34 @@ shutdown /r /t 0                → reboot
 
 ---
 
+## 📖 Background — Manual Methods
+
+### Command Line (CMD)
+
+Bạn có thể sử dụng lệnh Command Line để thiết lập **"BootNext"** và boot vào ổ đĩa mong muốn mà không cần phải nhấn phím Boot Menu:
+
+1. Mở **Command Prompt (CMD)** với quyền **Administrator**
+2. Chạy lệnh liệt kê danh sách các ổ đĩa UEFI:
+   ```cmd
+   bcdedit /enum firmware
+   ```
+3. Sao chép mã **GUID** của ổ đĩa mong muốn (ví dụ: `{12345678-abcd-...}`)
+4. Thiết lập boot vào ổ đĩa đó:
+   ```cmd
+   bcdedit /set {fwbootmgr} bootsequence {GUID}
+   ```
+5. Khởi động lại máy — hệ thống sẽ boot vào ổ đĩa đã chọn **một lần duy nhất**, sau đó tự động trở lại boot vào ổ đĩa chính như bình thường.
+
+### BOOTICE (GUI Alternative)
+
+Ngoài ra, bạn cũng có thể sử dụng chương trình **[BOOTICE](https://www.majorgeeks.com/files/details/bootice.html)** để thiết lập boot vào ổ đĩa mong muốn mà không cần sử dụng lệnh Command Line. BOOTICE cho phép người dùng chọn ổ đĩa mong muốn và thiết lập boot vào đó chỉ trong một lần, sau đó sẽ trở lại boot vào ổ đĩa chính như bình thường.
+
+### ⚡ Why Boot Switcher?
+
+**Boot Switcher tự động hoá toàn bộ quy trình trên** — không cần mở CMD, không cần copy GUID, không cần cài thêm phần mềm. Chỉ cần **một click** vào nút UEFI hoặc Legacy.
+
+---
+
 ## ✨ Features
 
 | Feature | Description |
